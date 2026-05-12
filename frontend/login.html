@@ -1,0 +1,20 @@
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+
+<script>
+async function login(){
+    let res = await fetch("http://localhost:3000/api/login", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({
+            username: user.value,
+            password: pass.value
+        })
+    });
+
+    let data = await res.json();
+    localStorage.token = data.token;
+    location.href = "dashboard.html";
+}
+</script>
